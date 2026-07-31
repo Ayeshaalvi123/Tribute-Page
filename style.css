@@ -1,0 +1,476 @@
+/* ==========================================================
+   Abdul Sattar Edhi — Tribute Page
+   Palette: deep charcoal-green (ink), ambulance red (accent),
+   warm cream, and a muted emerald for growth/compassion.
+   ========================================================== */
+
+:root{
+  --ink: #182420;
+  --ink-raised: #21322C;
+  --cream: #F7F2E7;
+  --cream-raised: #EFE7D4;
+  --red: #B33A34;
+  --red-soft: rgba(179,58,52,0.12);
+  --green: #3C6E52;
+  --green-soft: rgba(60,110,82,0.14);
+  --text-on-dark: #F3EFE4;
+  --text-on-dark-muted: #9FAFA6;
+  --text-on-light: #23271F;
+  --text-on-light-muted: #6B6558;
+  --line-dark: rgba(243,239,228,0.12);
+  --line-light: rgba(35,39,31,0.12);
+
+  --font-display: "Playfair Display", serif;
+  --font-body: "Poppins", sans-serif;
+}
+
+*{ box-sizing: border-box; margin: 0; padding: 0; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  background: var(--cream);
+  color: var(--text-on-light);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img{ display: block; max-width: 100%; }
+::selection{ background: var(--red-soft); color: var(--red); }
+:focus-visible{ outline: 2px solid var(--red); outline-offset: 3px; }
+
+.wrap{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+h1, h2, h3{
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ---------------- FADE-UP ANIMATIONS (CSS-only) ---------------- */
+@keyframes fadeUp{
+  from{ opacity: 0; transform: translateY(22px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+.fade-up{
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.d1{ animation-delay: 0.05s; }
+.d2{ animation-delay: 0.18s; }
+.d3{ animation-delay: 0.32s; }
+.d4{ animation-delay: 0.46s; }
+.d5{ animation-delay: 0.6s; }
+.d6{ animation-delay: 0.74s; }
+.d7{ animation-delay: 0.88s; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  .fade-up{ animation: none; }
+  *{ transition: none !important; }
+}
+
+/* ---------------- HEADER / NAV ---------------- */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(24,36,32,0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.nav{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.brand{
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-on-dark);
+}
+.brand span{ color: #E0B98F; }
+
+.nav-links{
+  display: flex;
+  gap: 34px;
+  list-style: none;
+}
+.nav-links a{
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--text-on-dark-muted);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.nav-links a:hover{ color: var(--text-on-dark); }
+
+/* ---------------- HERO ---------------- */
+.hero{
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero-media{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-media img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+.hero-overlay{
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(24,36,32,0.35) 0%, rgba(24,36,32,0.55) 55%, rgba(24,36,32,0.94) 100%);
+}
+
+.hero-content{
+  position: relative;
+  z-index: 1;
+  padding-bottom: 76px;
+  color: var(--text-on-dark);
+}
+
+.eyebrow{
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E0B98F;
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+
+.hero h1{
+  font-size: clamp(2.8rem, 5vw + 1rem, 5rem);
+  line-height: 1.02;
+  color: var(--text-on-dark);
+}
+
+.hero-tagline{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.4vw + 0.6rem, 1.6rem);
+  margin-top: 20px;
+  max-width: 34ch;
+  color: #F3EFE4;
+}
+
+.hero-meta{
+  margin-top: 22px;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  color: var(--text-on-dark-muted);
+}
+
+.scroll-cue{
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.scroll-cue span{
+  display: block;
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(180deg, rgba(243,239,228,0.9), transparent);
+  animation: scrollPulse 2.2s ease-in-out infinite;
+}
+@keyframes scrollPulse{
+  0%, 100%{ opacity: 0.3; }
+  50%{ opacity: 1; }
+}
+
+/* ---------------- SECTION SHELLS ---------------- */
+.section{ padding: 108px 0; }
+.section.cream{ background: var(--cream); }
+.section.ink{ background: var(--ink); color: var(--text-on-dark); }
+
+.label-tag{
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--red);
+  margin-bottom: 8px;
+}
+.label-tag.light{ color: #E0B98F; border-bottom-color: #E0B98F; }
+
+.section-head{ max-width: 620px; margin-bottom: 56px; }
+.section-head h2{
+  margin-top: 14px;
+  font-size: clamp(2rem, 1.8vw + 1.2rem, 2.7rem);
+}
+.section.ink .section-head h2{ color: var(--text-on-dark); }
+
+/* ---------------- BIOGRAPHY ---------------- */
+.bio-grid{
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 56px;
+}
+
+.bio-label{ padding-top: 8px; }
+
+.bio-copy p{
+  font-size: 1.03rem;
+  font-weight: 300;
+  color: var(--text-on-light);
+  margin-bottom: 24px;
+  max-width: 68ch;
+}
+.bio-copy p:last-child{ margin-bottom: 0; }
+.bio-copy p::first-letter{
+  font-family: var(--font-display);
+  font-size: 1.6em;
+  font-weight: 700;
+  color: var(--red);
+}
+
+/* ---------------- TIMELINE ---------------- */
+.timeline{
+  position: relative;
+  padding-left: 40px;
+}
+.timeline::before{
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--red), transparent 96%);
+}
+
+.timeline-item{
+  position: relative;
+  margin-bottom: 34px;
+}
+.timeline-item:last-child{ margin-bottom: 0; }
+
+.timeline-marker{
+  position: absolute;
+  left: -40px;
+  top: 26px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--red);
+  box-shadow: 0 0 0 4px var(--ink), 0 0 14px rgba(179,58,52,0.4);
+}
+
+.timeline-card{
+  background: var(--ink-raised);
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  padding: 26px 28px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.timeline-card:hover{
+  transform: translateX(6px);
+  border-color: rgba(179,58,52,0.4);
+}
+
+.timeline-year{
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #E0B98F;
+  margin-bottom: 10px;
+}
+
+.timeline-card h3{
+  font-size: 1.2rem;
+  color: var(--text-on-dark);
+  margin-bottom: 10px;
+}
+
+.timeline-card p{
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--text-on-dark-muted);
+  max-width: 60ch;
+}
+
+/* ---------------- QUOTE SECTION ---------------- */
+.quote-section{
+  background: linear-gradient(135deg, var(--green) 0%, #2E5A41 100%);
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+.quote-section::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(255,255,255,0.08), transparent 45%);
+}
+
+.quote-wrap{
+  position: relative;
+  max-width: 780px;
+  text-align: center;
+  color: #F3EFE4;
+}
+
+.quote-mark{
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: rgba(243,239,228,0.4);
+  display: block;
+  margin-bottom: 6px;
+}
+
+blockquote{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 2.2vw + 1rem, 2.6rem);
+  line-height: 1.35;
+}
+
+.quote-source{
+  margin-top: 26px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(243,239,228,0.8);
+}
+
+/* ---------------- LEGACY ---------------- */
+.legacy-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.legacy-card{
+  background: var(--cream-raised);
+  border: 1px solid var(--line-light);
+  border-radius: 16px;
+  padding: 32px 28px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.legacy-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -20px rgba(35,39,31,0.25);
+}
+
+.legacy-icon{
+  width: 44px;
+  height: 44px;
+  color: var(--red);
+  margin-bottom: 20px;
+}
+
+.legacy-card h3{
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  color: var(--text-on-light);
+}
+
+.legacy-card p{
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--text-on-light-muted);
+}
+
+/* ---------------- FOOTER ---------------- */
+.site-footer{
+  background: var(--ink);
+  color: var(--text-on-dark-muted);
+  padding: 56px 0 32px;
+}
+
+.footer-grid{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.footer-brand{
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--text-on-dark);
+}
+
+.footer-note{
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--text-on-dark-muted);
+  margin-top: 10px;
+  max-width: 34ch;
+}
+
+.footer-links{
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.footer-links a{
+  font-size: 0.82rem;
+  color: var(--text-on-dark-muted);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.footer-links a:hover{ color: #E0B98F; }
+
+.footer-bottom{
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 860px){
+  .bio-grid{ grid-template-columns: 1fr; gap: 20px; }
+  .legacy-grid{ grid-template-columns: 1fr; }
+  .hero{ min-height: 78vh; }
+}
+
+@media (max-width: 620px){
+  .wrap{ padding: 0 20px; }
+  .nav-links{ gap: 16px; }
+  .nav-links li:nth-child(2){ display: none; }
+  .section{ padding: 72px 0; }
+  .hero{ min-height: 72vh; align-items: flex-end; }
+  .hero-content{ padding-bottom: 48px; }
+  .timeline{ padding-left: 32px; }
+  .timeline-marker{ left: -32px; }
+  .quote-section{ padding: 72px 0; }
+  .footer-grid{ flex-direction: column; }
+}
